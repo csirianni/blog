@@ -1,0 +1,4 @@
+<figure class="figure-centered{{ with .Get "class" }} {{ . }}{{ end }}">
+  {{ .Inner | safeHTML }}
+  <figcaption>{{ .Get "caption" | markdownify }}</figcaption>
+</figure>

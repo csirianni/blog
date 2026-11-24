@@ -1,0 +1,6 @@
+<figure class="figure-centered table-figure{{ if .Get "highlightLast" }} table-figure-highlight-last{{ end }}">
+  <div class="table-figure-tables{{ with .Get "layout" }} {{ . }}{{ end }}">
+    {{ .Inner | safeHTML }}
+  </div>
+  <figcaption>{{ .Get "caption" | markdownify }}</figcaption>
+</figure>

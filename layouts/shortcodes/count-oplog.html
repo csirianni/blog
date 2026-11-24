@@ -1,0 +1,30 @@
+{{- $showDeltas := .Get "deltas" -}}
+{{- $rows := slice
+  (slice "t₀" "Insert" "orders" "+16")
+  (slice "t₁" "Insert" "students" "+256")
+  (slice "t₂" "Flush" "" "")
+  (slice "t₃" "Insert" "users" "+128")
+  (slice "t₄" "Update" "orders" "+64")
+  (slice "t₅" "Delete" "students" "−32") -}}
+<table class="count-oplog{{ if $showDeltas }} count-oplog-deltas{{ end }}" aria-label="Example oplog">
+  <thead>
+    <tr>
+      <th scope="col">Timestamp</th><th scope="col">Operation</th><th scope="col">Collection</th>
+      {{ if $showDeltas }}<th scope="col" class="numeric">Size delta (bytes)</th>{{ end }}
+    </tr>
+  </thead>
+  <tbody>
+    {{ range $rows -}}
+    <tr>
+      <td>{{ index . 0 }}</td><td>{{ index . 1 }}</td>
+      <td>{{ with index . 2 }}{{ . }}{{ else }}–{{ end }}</td>
+      {{ if $showDeltas -}}
+        {{ with index . 3 }}<td>{{ . }}</td>{{ else }}<td class="no-delta">–</td>{{ end }}
+      {{- end }}
+    </tr>
+    {{ end -}}
+    {{ if .Get "nextFlush" -}}
+    <tr><td>t₆</td><td>Flush</td><td>–</td>{{ if $showDeltas }}<td class="no-delta">–</td>{{ end }}</tr>
+    {{ end -}}
+  </tbody>
+</table>
