@@ -94,7 +94,8 @@ collection, and you flush this table to disk periodically.
 
 After restarting, you perform a single scan of the metadata table. This approach satisfies your
 performance requirements because startup now scans one record per collection, rather than every
-record in the database. But a new problem arises: this approach is not correct after a crash. 
+record in the database. But a new problem arises: the persisted metadata may not be up to date after
+a crash. 
 
 You might have noticed that I said we flush "periodically." You can't flush to the file system after
 every write without grinding throughput to a halt, so you must choose some flush interval (e.g., 5
@@ -122,9 +123,9 @@ data.
 
 So how do we address this "stale data" problem? The answer lies in the **oplog** (operations log).
 In MongoDB, the [oplog](https://www.mongodb.com/docs/manual/core/replica-set-oplog/) stores a
-history of replicateted logical changes to the database. It's also the basis for replication, as the
-primary node writes operations to the oplog, and the secondary nodes pull these oplog entries and
-apply them locally. The durable inserts, updates, and deletes shown in Figure 3 are therefore
+history of replicated logical changes to the database. It's also the very foundation of replication,
+as the primary node writes operations to the oplog, and the secondary nodes pull these oplog entries
+and apply them locally. The durable inserts, updates, and deletes shown in Figure 3 are therefore
 recorded in the oplog, and in our design, each flush is also recorded in the oplog. 
 
 {{< table-figure layout="count-compact" caption="**Figure 4**: Flushes and writes are recorded in the oplog." >}}
@@ -135,7 +136,7 @@ The oplog thus contains all the operations that affect collection size/count, an
 the exact deltas with a little extra work. For inserts, updates, and deletes, it's easy to derive
 the change in count: insert = +1, update = 0, delete = -1. Deriving size is more subtle, though,
 because the operation type does not tell us the change in record size. To address this, we add a new
-`sz` field to the aforementioned operation entries.
+`sz` delta field to the aforementioned operation entries.
 
 {{< table-figure layout="count-single" caption="**Figure 5**: Size deltas are now recorded in the oplog." highlightLast=true >}}
 {{< count-oplog deltas=true >}}
