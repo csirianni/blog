@@ -145,7 +145,7 @@ because the operation type does not tell us the change in record size. To addres
 By explicitly replicating `sz` and implicitly replicating count, the oplog becomes the single source
 of truth for a collection's size and count. Tracking metadata table changes can thus be implemented
 as a "fold" over the oplog since the last flush. Concretely, we spawn an "oplog tailer" background
-thread to parse the oplog and accumulate size/count deltas. When a flush is signalled, we use a
+thread to parse the oplog and accumulate size/count deltas. When a flush is signaled, we use a
 second thread to persist the changes to disk.
 
 {{< html-figure class="table-figure" caption="**Figure 6**: A flush is implemented using two background threads and the oplog." >}}
@@ -170,7 +170,7 @@ time the "valid-as-of" timestamp, and it follows that any oplog entries with a t
 `validAsOf` have not yet been flushed.
 
 To track this boundary, the oplog tailer thread records the timestamp of the latest oplog
-entry it has processed. When a flush is signalled, the flusher persists the metadata changes and
+entry it has processed. When a flush is signaled, the flusher persists the metadata changes and
 their corresponding `validAsOf` timestamp atomically, storing the timestamp in a separate table
 (Figure 7).
 
