@@ -9,4 +9,4 @@ databases, operating systems, interpreters, etc. I currently work on the Storage
 
 I write about technical stuff that interests me [here]({{< relref "/blog" >}}). You can find me on
 [GitHub](https://github.com/csirianni) and [LinkedIn](https://www.linkedin.com/in/cedric-sirianni/),
-or reach out by [email](mailto:cedric@sirianni.dev).
+or reach out by [email](mailto:cedric@sirianni.dev). The opinions on this site are my own.
